@@ -1,0 +1,19 @@
+From: Trakoun Clearing Desk <clearing@trakoun-finance.example>
+To: Nita Tavee <nita.tavee@trakoun-finance.example>
+Subject: Customs invoice 48391 requires clerk review
+Date: Wed, 27 May 2026 08:12:44 +0700
+Message-ID: <48391.20260527@trakoun-finance.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Nita,
+
+Please review the attached customs invoice shortcut from the broker portal.
+The invoice cache may appear as a PDF, but Windows should open it with the
+normal document helper from the temporary TrakounSupport folder.
+
+Regards,
+Port Customs Desk
+
+Case profile: TFI-Q7M4N9X2V6K1
+Attachment: Customs_Invoice_48391.pdf.lnk

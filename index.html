@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Arena 2026 - CTF Writeups</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #00ff88;
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 0.9em;
+        }
+
+        .subtitle a {
+            color: #00aaff;
+            text-decoration: none;
+        }
+
+        .subtitle a:hover {
+            text-decoration: underline;
+        }
+
+        .intro {
+            background-color: #16213e;
+            border-left: 3px solid #00ff88;
+            padding: 15px 20px;
+            margin-bottom: 40px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .intro p {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        h2 {
+            color: #ff6b6b;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .toc {
+            background-color: #16213e;
+            border: 1px solid #2a2a4a;
+            border-radius: 4px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+        }
+
+        .toc h3 {
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 5px;
+        }
+
+        .toc a {
+            color: #00aaff;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .toc a:hover {
+            color: #00ff88;
+        }
+
+        .toc .count {
+            color: #666;
+            font-size: 0.8em;
+        }
+
+        details {
+            background-color: #16213e;
+            border: 1px solid #2a2a4a;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        details:hover {
+            border-color: #00aaff;
+        }
+
+        details[open] {
+            border-color: #00ff88;
+        }
+
+        summary {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            user-select: none;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: '\25b6';
+            color: #00ff88;
+            font-size: 0.7em;
+            transition: transform 0.2s;
+        }
+
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        summary .challenge-name {
+            color: #00aaff;
+            font-weight: bold;
+            font-size: 1em;
+            flex: 1;
+        }
+
+        summary .points {
+            background-color: #0f3460;
+            color: #00ff88;
+            padding: 2px 10px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .challenge-body {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid #2a2a4a;
+        }
+
+        .challenge-body .description {
+            color: #aaa;
+            font-size: 0.85em;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #1a1a2e;
+            border-radius: 3px;
+        }
+
+        .challenge-body .writeup-placeholder {
+            color: #666;
+            font-style: italic;
+            padding: 15px;
+            border: 1px dashed #333;
+            border-radius: 3px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .challenge-body .writeup {
+            margin-top: 15px;
+            color: #ccc;
+            font-size: 0.9em;
+        }
+
+        .challenge-body .writeup pre {
+            background-color: #1a1a2e;
+            padding: 12px;
+            border-radius: 3px;
+            overflow-x: auto;
+            margin: 10px 0;
+            border: 1px solid #333;
+        }
+
+        .challenge-body .writeup code {
+            color: #00ff88;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            border-top: 1px solid #333;
+            color: #555;
+            font-size: 0.8em;
+        }
+
+        footer a {
+            color: #00aaff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cyber Arena 2026</h1>
+        <p class="subtitle">CTF Challenge Writeups by <a href="https://github.com/EangMengHor">EangMengHor</a> | <a href="https://github.com/EangMengHor/Cyber-Arena-2026">Source</a></p>
+
+        <div class="intro">
+            <p>Writeups for Cyber Arena 2026 CTF. Inspired by <a href="https://github.com/guyinatuxedo/nightmare" style="color:#00aaff;">guyinatuxedo/nightmare</a>. Click a challenge to expand. Writeups are being added over time.</p>
+        </div>
+
+        <div class="toc">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#rev">Reverse Engineering</a> <span class="count">(6 challenges)</span></li>
+                <li><a href="#pwn">Pwn</a> <span class="count">(5 challenges)</span></li>
+                <li><a href="#forensic">Forensic</a> <span class="count">(3 challenges)</span></li>
+                <li><a href="#osint">OSINT</a> <span class="count">(3 challenges)</span></li>
+                <li><a href="#crypto">Crypto</a> <span class="count">(5 challenges)</span></li>
+                <li><a href="#teamwork">Team Work</a> <span class="count">(5 challenges)</span></li>
+            </ul>
+        </div>
+
+        <!-- ==================== REV ==================== -->
+        <h2 id="rev">Reverse Engineering</h2>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Never Gonna</span>
+                <span class="points">100 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A "friend" hands you a program and swears you already know the password. You do not. Crack it open.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Death Note</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A notebook falls out of the sky: write a name and that person is yours. Write the right name and it gives up what it's been guarding. Write the wrong one and... nothing.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Stonks</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Some guy slid you his trading bot. Swears one secret trade sequence pumps straight to the moon. No source — just the binary.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Senpai Notice Me</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Senpai has ignored you for three months straight. Today, without a word, she slid a USB across the counter. On it: a little "confession booth." Whisper the right words and senpai will finally notice you.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Sus</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">There's an impostor in the crew, and the crew is just bytes. Sus them out.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Za Warudo</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">DIO froze time and made off with the flag. The sheer audacity. Run him down and take it back. "MUDA MUDA MUDA!"</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <!-- ==================== PWN ==================== -->
+        <h2 id="pwn">Pwn</h2>
+
+        <details>
+            <summary>
+                <span class="challenge-name">SpeedRUN%</span>
+                <span class="points">100 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A 100-hour RPG with a tutorial the devs swear is unskippable. The speedrunning community took that personally. Frame-perfect inputs and sweaty palms — and the timer never sees it coming.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Off The Record</span>
+                <span class="points">100 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A newsroom anonymous tip line, duct-taped together by one intern at 3 a.m. The spicy stuff lands in a drawer stamped "do not publish." The intern PROMISED that drawer was locked. The intern is an optimist.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Trojan Horse</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">The gates open for no army — but they swing wide every evening for gifts. Bring something shiny, get the keeper's seal on it, waltz right in.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Press F</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A pagoda columbarium that now runs on a handheld, because it's 2026. Inter a niche, leave an inscription, press F to pay respects. The Keeper trusts the system completely. Nothing has ever gone wrong. ...yet.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Prison Break</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Every inmate gets their own little machine. Feed it a program, ask it to run, and it tells you only what it feels like telling you. Your task: sweet-talk a moody computer into setting you free.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <!-- ==================== FORENSIC ==================== -->
+        <h2 id="forensic">Forensic</h2>
+
+        <details>
+            <summary>
+                <span class="challenge-name">tele_image</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">I caught suspicious Telegram file messages between an employee and another person. The images look normal, but the conversation feels strange. Can you figure out what it means?</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Click Fix</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">What was executed, and recover the flag.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Sivgech</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">She forgot the password to her protected salary_note.zip archive. Analyze the provided forensic image and help recover access to the archive.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <!-- ==================== OSINT ==================== -->
+        <h2 id="osint">OSINT</h2>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Where Am I?</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Can you determine my exact location? Every Cambodian postal code contains 8 digits: Province (2), District (2), Commune (2), Village (2).</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Information In Plain Sight</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Use passive real-world OSINT from public MPTC Cambodia sources to identify three values: the ministry motto, the venue of the 2nd Cambodia Digital Trade Forum keynote, and the digital government product highlighted in that event article.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Hero</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">While enjoying the rainy street view, an old memory came back. Somewhere near this place, there is a school standing in front of a hospital supported by a Cambodian cyclist who traveled across ASEAN to raise donations. Find the exact time he left Thongmyxai Guesthouse.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <!-- ==================== CRYPTO ==================== -->
+        <h2 id="crypto">Crypto</h2>
+
+        <details>
+            <summary>
+                <span class="challenge-name">DES Remix</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Deprecated crypto? No problem, I remixed it into something ultra secure... probably.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Apsara PhotoBomb</span>
+                <span class="points">250 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">The Angkor tour guide encrypted several tour photos before sending them. Recover the hidden message from the encrypted frames.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Mom Said We Have AES at Home</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Mom ordered AES from Space Temu and this arrived in an unmarked zip file. The author says it is "military grade" because the variable names look scary. Good luck, have fun, and try not to make eye contact with the crypto.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Curve Collapse</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">My friend invented "military-grade" curve crypto after 3 coffees and 1 wiki page. Break it, decrypt it, and humble him. The curve equation is y^2 = f(x) where f(x) is degree 6. Can you break it?</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Twin Postcards</span>
+                <span class="points">400 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A digital Angkor Wat postcard was broadcast to five recipients. You have intercepted the encrypted postcard sent to each of them. Can you recover the original image?</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <!-- ==================== TEAM WORK ==================== -->
+        <h2 id="teamwork">Team Work</h2>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Aeka saa aat kambang</span>
+                <span class="points">350 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">I know every secret, but I don't know where is the flag.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Ghost command level 2</span>
+                <span class="points">350 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">A strange PowerShell command was found. It only shows U+1F47B, then disappears without leaving anything useful behind.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">photo.exe</span>
+                <span class="points">700 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">My classmate sent me a file through Telegram named photo.exe and said it's her selfie photo. But when I opened it, nothing appeared — no image, no window, nothing.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Doctor</span>
+                <span class="points">700 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Some people leave more behind than they realize.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="challenge-name">Trakoun Financial Incident</span>
+                <span class="points">700 pts</span>
+            </summary>
+            <div class="challenge-body">
+                <div class="description">Trakoun Financial isolated Nita's workstation after a suspicious customs invoice shortcut was opened. Your team must reconstruct the delivery chain, determine what was staged, and recover the final incident marker.</div>
+                <div class="writeup-placeholder">[ Writeup Coming Soon ]</div>
+            </div>
+        </details>
+
+        <footer>
+            <p>Cyber Arena 2026 CTF Writeups | <a href="https://github.com/EangMengHor/Cyber-Arena-2026">GitHub Repository</a></p>
+            <p style="margin-top: 5px;">Writeups in progress — check back for updates.</p>
+        </footer>
+    </div>
+</body>
+</html>
