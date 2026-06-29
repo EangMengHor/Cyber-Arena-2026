@@ -1,8 +1,5 @@
-# Large challenge files (exceed GitHub 100MB limit)
+# Too large for GitHub LFS (>2GB per-file limit)
 Team_Work/Photo_exe/TW_photo/memdump.mem
-Forensic/Sivgech/foren1.zip
-Forensic/Click_Fix/evidence1.zip
-Team_Work/Trakoun_Financial_Incident/extracted/evidence2.ad1
 
 # OS files
 .DS_Store
